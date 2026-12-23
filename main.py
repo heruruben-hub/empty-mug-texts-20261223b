@@ -15,6 +15,8 @@ def main() -> None:
         raise ValueError(f"entry is {len(ENTRY)} chars, cap is {MAX_CHARS}")
     if "\n" in ENTRY or not ENTRY.strip():
         raise ValueError("entry must be one non-empty line")
+    if "\t" in ENTRY or "  " in ENTRY:
+        raise ValueError("entry must use single spaces, no tabs")
     out_dir = Path(
         os.environ.get("MAKEFUN_OUTPUT_DIR")
         or os.environ.get("OUTPUT_DIR")
